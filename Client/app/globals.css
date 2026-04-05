@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #08080f;
+  --foreground: #ededf5;
+  --card: #10101a;
+  --card-foreground: #ededf5;
+  --popover: #10101a;
+  --popover-foreground: #ededf5;
+  --primary: #7c6cfc;
+  --primary-foreground: #ffffff;
+  --secondary: #18182a;
+  --secondary-foreground: #9090b8;
+  --muted: #18182a;
+  --muted-foreground: #6060a0;
+  --accent: #00e5c5;
+  --accent-foreground: #08080f;
+  --destructive: #ff4d6a;
+  --border: rgba(124, 108, 252, 0.18);
+  --input: #18182a;
+  --ring: #7c6cfc;
+  --sidebar: #0c0c18;
+  --sidebar-foreground: #ededf5;
+  --sidebar-primary: #7c6cfc;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #18182a;
+  --sidebar-accent-foreground: #ededf5;
+  --sidebar-border: rgba(124, 108, 252, 0.18);
+  --sidebar-ring: #7c6cfc;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    outline-color: rgba(124, 108, 252, 0.5);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 20px rgba(124,108,252,0.25); }
+  50%      { box-shadow: 0 0 40px rgba(124,108,252,0.55); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-fade-up    { animation: fadeUp  0.45s cubic-bezier(.22,.68,0,1.2) forwards; }
+.animate-fade-in    { animation: fadeIn  0.3s ease forwards; }
+.animate-slide-in   { animation: slideIn 0.35s ease forwards; }
+.animate-pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+
+.glass {
+  background: rgba(16,16,26,0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(124,108,252,0.18);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #7c6cfc 0%, #00e5c5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-glow {
+  background: linear-gradient(135deg, #7c6cfc, #5a4ef0);
+  box-shadow: 0 4px 20px rgba(124,108,252,0.4);
+  transition: all 0.2s ease;
+  color: #fff;
+  border: none;
+}
+.btn-glow:hover:not(:disabled) {
+  box-shadow: 0 6px 30px rgba(124,108,252,0.6);
+  transform: translateY(-1px);
+}
+.btn-glow:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.input-field {
+  background: var(--input);
+  border: 1px solid rgba(124,108,252,0.2);
+  color: var(--foreground);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+}
+.input-field::placeholder { color: var(--muted-foreground); }
+.input-field:focus {
+  outline: none;
+  border-color: rgba(124,108,252,0.6);
+  box-shadow: 0 0 0 3px rgba(124,108,252,0.12), 0 0 18px rgba(124,108,252,0.12);
+}
+
+.todo-card {
+  background: var(--card);
+  border: 1px solid rgba(124,108,252,0.14);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.todo-card:hover {
+  border-color: rgba(124,108,252,0.35);
+  box-shadow: 0 4px 24px rgba(124,108,252,0.1);
+}
